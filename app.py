@@ -1,4 +1,4 @@
-import json, os, urllib.request, zipfile
+import json, os, re, subprocess, urllib.request, zipfile
 
 PORT = os.environ.get("SERVER_PORT", "3346")
 API = "https://net-secondary.web.minecraft-services.net/api/v1.0/download/links"
