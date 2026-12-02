@@ -30,4 +30,4 @@ import threading, http.server
 H = type("H", (http.server.BaseHTTPRequestHandler,), {"do_GET": lambda s: (s.send_response(200), s.end_headers(), s.wfile.write(b"ok"))})
 threading.Thread(target=lambda: http.server.HTTPServer(("0.0.0.0", int(os.environ.get("PORT", "10000"))), H).serve_forever(), daemon=True).start()
 
-wsubprocess.call(["./bedrock_server"], env=dict(os.environ, LD_LIBRARY_PATH="."))
+subprocess.call(["./bedrock_server"], env=dict(os.environ, LD_LIBRARY_PATH="."))
